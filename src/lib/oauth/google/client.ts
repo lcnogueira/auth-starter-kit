@@ -10,8 +10,8 @@ export const googleState = unstable_cache(
   ["google-state"],
 );
 
-export const googleClient = new google.auth.OAuth2(
-  env.GOOGLE_CLIENT_ID,
-  env.GOOGLE_CLIENT_SECRET,
-  googleCallbackUrl,
-);
+export const googleClient = new google.auth.OAuth2({
+  client_id: process.env.GOOGLE_CLIENT_ID,
+  client_secret: process.env.GOOGLE_CLIENT_SECRET,
+  redirectUri: googleCallbackUrl,
+});
